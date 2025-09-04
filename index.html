@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página con imagen de fondo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background-image: url(fondo.jpg); /* Cambia por la ruta de tu imagen */
+      background-size: cover;   /* Hace que la imagen se ajuste */
+      background-position: center; /* Centra la imagen */
+      background-repeat: no-repeat; /* Evita que se repita */
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      background-color: rgba(0, 0, 0, 0.5); /* Caja semitransparente */
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>¡Bienvenido a mi página!</h1>
+</body>
+</html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora IMC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f0f0;
+      padding: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+
+    input {
+      margin: 5px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+      width: 120px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #007bff;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #resultado {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #imagen {
+      margin-top: 20px;
+      width: 250px;
+      height: auto;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Calculadora de IMC</h2>
+    <p>Peso (kg): <input type="number" id="peso" placeholder="peso"></p>
+    <p>Altura (m): <input type="number" id="altura" step="0.01" placeholder="altura"></p>
+    <button onclick="calcularIMC()">Calcular</button>
+    <p id="resultado"></p>
+    <img id="imagen" src="" alt="Resultado IMC">
+  </div>
+
+  <script>
+    function calcularIMC() {
+      const peso = parseFloat(document.getElementById("peso").value);
+      const altura = parseFloat(document.getElementById("altura").value);
+      const resultado = document.getElementById("resultado");
+      const imagen = document.getElementById("imagen");
+
+      if (!peso || !altura || altura <= 0) {
+        resultado.textContent = "Por favor ingresa valores válidos.";
+        imagen.src = "";
+        return;
+      }
+
+      const imc = peso / (altura * altura);
+      let mensaje = "";
+
+      if (imc < 18.5) {
+        mensaje = "Bajo peso (Flaco)";
+        imagen.style.setProperty("display", "block");
+        imagen.src = "./img/mcklovin_nuevo.png"; // cambia por tu imagen
+      } else if (imc >= 18.5 && imc < 25) {
+        mensaje = "Normal";
+        imagen.style.setProperty("display", "block");
+        imagen.src = "./img/normal_nuevo.png";
+      } else if (imc >= 25 && imc < 30) {
+        mensaje = "Sobrepeso";
+        imagen.style.setProperty("display", "block");
+        imagen.src = "./img/gordo_obesonuevo.jpg";
+      } else {
+        mensaje = "Musculoso / Obesidad";
+        imagen.style.setProperty("display", "block");
+        imagen.src = "./img/musculoso_nuevo.png";
+      }
+
+      resultado.textContent = "Tu IMC es ${imc.toFixed(2)} → ${mensaje}";
+    }
+  </script>
+</body>
+</html>
